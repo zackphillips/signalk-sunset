@@ -118,6 +118,10 @@ The tag runs `.github/workflows/publish.yml`. It checks the tag against `package
 
 The code layout follows Vladimir Agafonkin's [SunCalc](https://github.com/mourner/suncalc).
 
+## Author
+
+Written by Zack Phillips, [zackphillips.com](https://zackphillips.com).
+
 ## License
 
 BSD-3-Clause

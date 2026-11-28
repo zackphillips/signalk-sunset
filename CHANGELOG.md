@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 - 2026-11-28
+
+- Added an Author section to the README and a website to the package's author field.
+
 ## 0.1.0 - 2026-11-28
 
 First release.

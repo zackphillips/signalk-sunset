@@ -3,7 +3,7 @@
   "version": "0.1.1",
   "description": "Sunrise, sunset, day/night and moon phase, illumination, position and rise/set for Signal K — computed locally, with no dependencies, a few times an hour.",
   "main": "index.js",
-  "author": "Zack Phillips",
+  "author": "Zack Phillips (https://zackphillips.com)",
   "license": "BSD-3-Clause",
   "homepage": "https://github.com/zackphillips/signalk-sunset#readme",
   "repository": {
