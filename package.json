@@ -1,20 +1,21 @@
 {
-  "name": "signalk-sun-and-moon",
+  "name": "signalk-sunset",
   "version": "0.1.0",
   "description": "Sunrise, sunset, day/night and moon phase, illumination, position and rise/set for Signal K — computed locally, with no dependencies, a few times an hour.",
   "main": "index.js",
   "author": "Zack Phillips",
   "license": "BSD-3-Clause",
-  "homepage": "https://github.com/zackphillips/signalk-sun-and-moon#readme",
+  "homepage": "https://github.com/zackphillips/signalk-sunset#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zackphillips/signalk-sun-and-moon.git"
+    "url": "git+https://github.com/zackphillips/signalk-sunset.git"
   },
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "verify": "node scripts/verify.js"
   },
   "keywords": [
     "signalk-node-server-plugin",
@@ -25,7 +26,7 @@
     "moon-phase"
   ],
   "signalk": {
-    "displayName": "Sun and Moon"
+    "displayName": "Sunset — sun & moon"
   },
   "files": [
     "index.js",
@@ -33,5 +34,7 @@
     "README.md",
     "LICENSE"
   ],
-  "dependencies": {}
+  "devDependencies": {
+    "astronomy-engine": "^2.1.19"
+  }
 }

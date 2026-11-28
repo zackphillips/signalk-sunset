@@ -45,8 +45,8 @@ const iso = (d) => (d ? d.toISOString() : null)
 
 module.exports = function (app) {
   const plugin = {
-    id: 'signalk-sun-and-moon',
-    name: 'Sun and Moon',
+    id: 'signalk-sunset',
+    name: 'Sunset — sun & moon',
     description: 'Sunrise, sunset, day/night and moon phase, position and rise/set — computed locally, a few times an hour'
   }
 

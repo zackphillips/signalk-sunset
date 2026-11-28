@@ -1,4 +1,4 @@
-# signalk-sun-and-moon
+# signalk-sunset
 
 A Signal K server plugin that publishes sunrise, sunset and twilight times, whether it is day or night, and the moon's phase, illumination, position and rise/set — a small, focused alternative to the sun and moon calculations in `signalk-derived-data`.
 
@@ -13,14 +13,16 @@ On a Raspberry Pi 4 a daily recompute takes about 2 ms and each tick about 0.02 
 
 ## Accuracy
 
-Checked against [astronomy-engine](https://github.com/cosinekitty/astronomy) at five latitudes from 34°S to 70°N over a year:
+`npm run verify` checks this plugin against [astronomy-engine](https://github.com/cosinekitty/astronomy) at six places from 34°S to 70°N on five dates across 2026. That's 932 checks. The worst errors:
 
 | Quantity | Worst error |
 | --- | --- |
-| Sunrise / sunset | 0.2 min |
-| Moonrise / moonset | 0.5 min |
-| Moon altitude / azimuth | 0.03° / 0.04° |
+| Sunrise, sunset, twilights | 0.1 min |
+| Moonrise / moonset | 0.3 min |
+| Moon altitude / azimuth | 0.04° / 0.1° |
 | Moon illuminated fraction | < 0.001 |
+
+The offline calculation is accurate enough that the plugin doesn't need an internet API, and it keeps working offshore.
 
 ## Paths
 
@@ -83,10 +85,19 @@ This plugin writes the same `environment.sun`, `environment.mode`, `environment.
 ## Development
 
 ```bash
-npm test
+npm test                     # unit tests and plugin tests, offline
+npm run verify               # compare against astronomy-engine and sunrise-sunset.org
+npm run verify -- --offline  # astronomy-engine only
 ```
 
-There are no runtime dependencies, so there is nothing to build.
+There are no runtime dependencies, so there is nothing to build. `astronomy-engine` is a devDependency used only by `verify`.
+
+`verify` uses two references:
+
+- **astronomy-engine** is the strict reference. Its tolerances are 1 min for sun events, 2 min for moon events, 0.1° for moon position and 0.005 for illumination.
+- **sunrise-sunset.org** is an independent online check that catches gross errors such as the wrong day, a sign error or a time-zone error. It uses the sun's noon declination for the whole day, which puts it up to about 4 min off at high latitudes. Because of that, its tolerance is 1 min up to 55° and 5 min above that.
+
+A failed request is reported as skipped. It isn't counted as a failure.
 
 ## Credits
 
