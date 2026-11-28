@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14254a"/>
+      <stop offset="0.62" stop-color="#e2725b"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c3f6e"/>
+      <stop offset="1" stop-color="#0d2140"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="256" height="256" rx="48"/></clipPath>
+    <clipPath id="above"><rect width="256" height="160"/></clipPath>
+    <mask id="crescent">
+      <rect width="256" height="256" fill="black"/>
+      <circle cx="190" cy="60" r="24" fill="white"/>
+      <circle cx="201" cy="51" r="21" fill="black"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="160" fill="url(#sky)"/>
+    <rect y="160" width="256" height="96" fill="url(#sea)"/>
+    <circle cx="190" cy="60" r="24" fill="#f7e9c0" mask="url(#crescent)"/>
+    <circle cx="128" cy="160" r="52" fill="#ffb347" clip-path="url(#above)"/>
+    <circle cx="128" cy="160" r="40" fill="#ffd36e" clip-path="url(#above)"/>
+    <g fill="#ffb347">
+      <rect x="84" y="176" width="88" height="6" rx="3"/>
+      <rect x="98" y="194" width="60" height="6" rx="3" opacity="0.8"/>
+      <rect x="110" y="212" width="36" height="6" rx="3" opacity="0.6"/>
+    </g>
+  </g>
+</svg>

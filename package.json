@@ -26,12 +26,15 @@
     "moon-phase"
   ],
   "signalk": {
-    "displayName": "Sunset — sun & moon"
+    "displayName": "Sunset — sun & moon",
+    "appIcon": "./icon.png"
   },
   "files": [
     "index.js",
     "lib",
+    "icon.png",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "devDependencies": {

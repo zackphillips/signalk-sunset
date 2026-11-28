@@ -103,6 +103,17 @@ npm run verify -- --offline   # astronomy-engine only
 
 `verify` also checks the sun times against the free API at sunrise-sunset.org, to catch bigger mistakes such as the wrong day or time zone. That API is less accurate at high latitudes: it was up to 4 minutes off at Tromsø, where the plugin and astronomy-engine agree to within seconds. So it's allowed 5 minutes above 55° latitude and 1 minute everywhere else. A request that fails counts as skipped, not as a failure.
 
+## Releasing
+
+Releases are published by CI, not from a laptop. Add a `## x.y.z - date` entry to `CHANGELOG.md`, commit it, then:
+
+```bash
+npm version patch          # or minor; bumps package.json, commits and tags vX.Y.Z
+git push origin main --follow-tags
+```
+
+The tag runs `.github/workflows/publish.yml`. It checks the tag against `package.json` and the changelog, runs the tests, and publishes with npm trusted publishing, so no npm token is needed.
+
 ## Credits
 
 The code layout follows Vladimir Agafonkin's [SunCalc](https://github.com/mourner/suncalc).
