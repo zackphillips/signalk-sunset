@@ -1,8 +1,10 @@
 # Changelog
 
-## 0.1.1 - 2026-11-28
+## 0.1.2 - 2026-11-28
 
 - Added an Author section to the README and a website to the package's author field.
+
+There is no 0.1.1 on npm. That tag's release stopped because the changelog entry was missing.
 
 ## 0.1.0 - 2026-11-28
 
